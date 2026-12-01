@@ -324,7 +324,7 @@ To implement this:
 
     In this folder you will have to create a few end points to simulate nDelius that HMPPS Auth needs.
 
-    A. Add the end point HMPPS Auth uses to discover every Delius groups and their NOMIS mappings. This must be set at this location: `./<local-wiremock-folder>`/mappings/delius-roles.json
+    A. Add the endpoint HMPPS Auth uses to discover every nDelius group and mapping. This must be set at this location: `./<local-wiremock-folder>`/mappings/delius-roles.json
 
     ```
         {
