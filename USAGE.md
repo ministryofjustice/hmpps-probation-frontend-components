@@ -2,24 +2,22 @@
 
 ## Starting from scratch
 
-For any service starting from scratch, they can fork from this project: [hmpps-probation-typescript](https://github.com/ministryofjustice/hmpps-probation-typescript/) which is a fork of the original [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) project.
+For any service starting from scratch, fork from this project: [hmpps-probation-typescript](https://github.com/ministryofjustice/hmpps-probation-typescript/) which in turn is a fork of the original [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) project.
 
-So it has all requirements HMPPS services buth with the header and footer components already configured in.
+All HMPPS service requirements and both header and footer components are included and configured.
 
 [Learn more about how to obtain a Client ID](#how-to-obtain-client-id)
 
 ## Adapting an existing project
 
-For legacy projects built on old JavaScript project structures, you can integrate the library using without requiring a TypeScript build chain. While newer services benefits from modern [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) architecture.
-You may select the variant that aligns best with your development workflow and existing infrastructure requirements.
+For legacy projects built on old JavaScript structures, you can integrate the library without requiring a TypeScript build chain. While newer services benefit from a modern [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) architecture, you can use a variant best aligning to your development workflow and existing infrastructure requirements.
 
 1) [project based on existing typescript template](#implement-on-existing-typescript-project)
 2) [project based on old javascript architecture](#implement-on-existing-legacy-project)
 
 ### Prerequisites
 
-The package assumes adherance to the standard [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) project.
-It requires:
+The package assumes adherance to the standard [hmpps-template-typescript](https://github.com/ministryofjustice/hmpps-template-typescript) project and requires:
 - a user object to be available on `res.locals` containing a token and displayName.
 - nunjucks to be setup
 - the environment variable `COMPONENT_API_URL` to be set for each environment
@@ -35,14 +33,14 @@ To install the package, run the following command:
 npm install @ministryofjustice/hmpps-probation-frontend-components
 ```
 
-### <a id="implement-on-existing-typescript-project">How to implement it for TypeScript-based projects
+<a id="implement-on-existing-typescript-project"></a>
+### How to implement it for TypeScript-based projects
 
+To implement the components in a Typescipt project, do the following:
 
-To implement our components on a Typescipt project, do the following:
+Set the 'COMPONENT_API_URL' environment variable in each 'helm_deploy/values-{env}.yaml' file to one of the following values:
 
-Add environment variables to the `helm_deploy/values-{env}.yaml` files for `COMPONENT_API_URL`. Populate with the following values:
-
-local - http://localhost:3001 - Only if you have an instance of the HMPPS Probation frontend API running on the same machine, otherwise favour the dev environment locally
+local - http://localhost:3001 (Only if you have an instance of the HMPPS Probation frontend API running on the same machine, otherwise use the dev url below.)
 
 dev - https://probation-frontend-components-dev.hmpps.service.justice.gov.uk
 
@@ -50,13 +48,13 @@ preprod - https://probation-frontend-components-preprod.hmpps.service.justice.go
 
 prod - https://probation-frontend-components.hmpps.service.justice.gov.uk
 
-You can also add this to your `.env` or `docker-compose` files with the dev url, as follows:
+You can also add this to your `.env` or `docker-compose` files e.g.
 
 ```
 - COMPONENT_API_URL=https://probation-frontend-components-dev.hmpps.service.justice.gov.uk
 ```
 
-Add a block for the component library in the `apis` section of `server/config.ts`, for example:
+Add a block for the component library in the `apis` section of `server/config.ts`, e.g.
 
 ```javascript
   apis: {
@@ -69,11 +67,11 @@ Add a block for the component library in the `apis` section of `server/config.ts
 }
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-probation-supervision-contacts-ui/blob/550906c1bec807798867bec56b01d427ab19aa09/server/config.ts#L101)
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-probation-supervision-contacts-ui/blob/550906c1bec807798867bec56b01d427ab19aa09/server/config.ts#L101)
 
-Currently, the package provides the header and the footer component.
+Currently, the package just provides the header and the footer components.
 
-To incorporate use the middleware for appropriate routes within your Express application (after the `setUpCurrentUser` middleware):
+To incorporate, use the middleware for appropriate routes within your Express application (after the `setUpCurrentUser` middleware):
 
 ```javascript
     import pdsComponents from '@ministryofjustice/hmpps-probation-frontend-components'
@@ -86,11 +84,11 @@ To incorporate use the middleware for appropriate routes within your Express app
     }))
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/middleware/setUpFrontendComponents.ts#L4)
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/middleware/setUpFrontendComponents.ts#L4)
 
-**However, please 🙏 consider carefully whether you need the components for EVERY request.**
+**Please 🙏 consider carefully whether you need the components for EVERY request.**
 
-It may be sufficient for you app to only request components for GET requests for example, in which case
+It may be sufficient for you application to only request components for GET requests, in which case
 
 ```javascript
     app.get('*', pdsComponents.getPageComponents({
@@ -100,7 +98,7 @@ It may be sufficient for you app to only request components for GET requests for
   )
 ```
 
-Add the `hmpps-probation-frontend-components` path to the nunjucksSetup.ts file to enable css to be loaded:
+Add the `hmpps-probation-frontend-components` path to the nunjucksSetup.ts file to enable CSS to be loaded:
 
 ```javascript
     const njkEnv = nunjucks.configure(
@@ -119,17 +117,17 @@ Add the `hmpps-probation-frontend-components` path to the nunjucksSetup.ts file 
 )
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/utils/nunjucksSetup.ts#L32}
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/utils/nunjucksSetup.ts#L32}
 
-Include the package scss within the `index.scss` file
+Include the package SCSS within the `index.scss` file
 ```scss
   @import 'node_modules/@ministryofjustice/hmpps-probation-frontend-components/dist/assets/footer';
   @import 'node_modules/@ministryofjustice/hmpps-probation-frontend-components/dist/assets/header';
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-probation-frontend-component-api/blob/3f602de1880a72cfd90f131503c6abf3ae700f7a/assets/scss/index.scss#L21}
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-probation-frontend-component-api/blob/3f602de1880a72cfd90f131503c6abf3ae700f7a/assets/scss/index.scss#L21}
 
-Include reference to the components in your layout.njk file:
+Include a reference to the components in your layout.njk file:
 
 ```typescript
 {% for js in feComponents.jsIncludes %}
@@ -151,12 +149,11 @@ Include reference to the components in your layout.njk file:
 {% endblock %}
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/views/partials/layout.njk}
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-tier-ui/blob/91c4682243a20d2912f16bbf2f7c1e0ceaa111fc/server/views/partials/layout.njk}
 
 ### Extra calls
 
-It may be that you need to add some extra requests for the page components for pages that do not fit the normal flow
-of routes. e.g. in `setUpAuthentication.ts` on the `/autherror` path:
+You may need extra component requests when pages do not fit the normal routes flow e.g. in `setUpAuthentication.ts` on the `/autherror` path:
 
 ```javascript
       router.get(
@@ -174,7 +171,8 @@ of routes. e.g. in `setUpAuthentication.ts` on the `/autherror` path:
 
 This will provide a stripped down header if there is no user object on `res.locals`. Always pass the service `logger` so that fallback messages are captured in your application logs rather than only written to `console`.
 
-### <a id="implement-on-existing-legacy-project">How to implement it for Javascript-based older projects
+<a id="implement-on-existing-legacy-project"></a>
+###How to implement it for Javascript-based older projects
 
 There are a few old services that pre-date the era the typescript template was created and pragmatically, the decision was take not to upgrade them and bringing the components into such services is therefore slightly different.
 
@@ -209,7 +207,7 @@ Add a block for the component library in the `apis` section of `config.js`, for 
 }
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/43c3d612a44c04a8cc6ab2e2fa8eb917244c8929/config.js#L107}
+E.g. [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/43c3d612a44c04a8cc6ab2e2fa8eb917244c8929/config.js#L107}
 
 In the main Application scrtipt (usually app.js), import the library in a CommonJs-compatible way.
 
@@ -217,7 +215,7 @@ In the main Application scrtipt (usually app.js), import the library in a Common
 const pdsComponents = require('@ministryofjustice/hmpps-probation-frontend-components').default
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/49628fd367be40c4323ddb1c8809dd41060865de/app/app.js#L20)
+E.g. [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/49628fd367be40c4323ddb1c8809dd41060865de/app/app.js#L20)
 
 In the same script, bootstrap the PDS component library using the URL set in configuration earlier.
 
@@ -227,7 +225,7 @@ In the same script, bootstrap the PDS component library using the URL set in con
     logger
   }))
 ```
-E.G: [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/49628fd367be40c4323ddb1c8809dd41060865de/app/app.js#L46-L49)
+E.g. [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/49628fd367be40c4323ddb1c8809dd41060865de/app/app.js#L46-L49)
 
 
 Add the JS and CSS imports in the head section of the layout
@@ -245,30 +243,34 @@ Add the JS and CSS imports in the head section of the layout
   {% endblock %}
 ```
 
-E.G: [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/43c3d612a44c04a8cc6ab2e2fa8eb917244c8929/app/views/includes/layout.njk#L8)
+E.g. [See configuration example](https://github.com/ministryofjustice/wmt-web/blob/43c3d612a44c04a8cc6ab2e2fa8eb917244c8929/app/views/includes/layout.njk#L8)
 
 ### CSP
 
-The package updates the content-security-middleware to include references to the fe-components API. This package must be run after Helmet to prevent this being overwritten. Else additional headers need to be included manually by the service.
+The package updates the content-security-middleware to include references to the fe-components API. This package must be run after Helmet to prevent this being overwritten. Otherwise additional headers need to be included manually by the service.
 
-E.G: [See configuration example](https://github.com/ministryofjustice/hmpps-probation-supervision-contacts-ui/blob/550906c1bec807798867bec56b01d427ab19aa09/server/middleware/setUpWebSecurity.ts#L32)
+E.g. [See configuration example](https://github.com/ministryofjustice/hmpps-probation-supervision-contacts-ui/blob/550906c1bec807798867bec56b01d427ab19aa09/server/middleware/setUpWebSecurity.ts#L32)
 
 ### Note
 
 In the event of a failure to retrieve the components, the package will populate the html fields with fallback components.
 
-The fall back component for the header will render a banner which show the logged in user's details with links to signout and profile but will not be able to render any menu links as it will not be able to check user's credentials whereas the fallback footer component will render an empty element as none of the links will be available.
+The header fallback component renders a banner showing the logged in user's details, signout link, and profile link.  It will not render any menu links as the user's credentials are unavailable. The fallback footer component renders an empty element as none of the links will be available.
 
 ## Why do we need HMPPS Auth in this project?
 
-HMPPS Auth is the centralized OAuth2 authentication and authorization API server used by His Majesty’s Prison and Probation Service. It serves as the secure identity gateway that regulates access across all HMPPS internal digital environments.
+HMPPS Auth is the centralized OAuth2 authentication and authorization API server used by His Majesty’s Prison and Probation Service (HMPPS). It serves as the secure identity gateway that regulates access across all HMPPS internal digital environments.
 
 ## Using wiremock with HMPPS Auth
 
-This is the preferred technique if the service does not rely on real users or external services, or if external services are mocked by wiremock.
+This is the preferred technique if the service does not rely on:
+- real users
+- external services
+- or external services mocked by wiremock
 
 To implement this:
 1. Add the HMPPS Auth in the local docker stack
+
     ```
     hmpps-auth:
         image: ghcr.io/ministryofjustice/hmpps-auth:<latest-hmpps-auth-version>
@@ -295,13 +297,15 @@ To implement this:
 
 
 2. Configure that container to point HMPPS Auth's delius setting to wire mocks by specifically those environment variable on the container defined above.
+
     ```
         - DELIUS_ENDPOINT_URL=http://<wiremock-container-name>:<wiremock-container-port>
         - MANAGE_USERS_API_ENDPOINT_URL=http://<wiremock-container-name>:<wiremock-container-port>
     ```
 
    [See configuration example](https://github.com/ministryofjustice/hmpps-probation-frontend-component-api/blob/f2f7c3c8db5f6ab20796b0027b118b8eaf962447/docker-compose.deps.yml#L35)
-3. Set up the required endpoint on wiremock for simulating NDelius
+
+3. Setup the required endpoint on wiremock for simulating nDelius
     ```
         delius:
             image: wiremock/wiremock
@@ -315,11 +319,12 @@ To implement this:
     ```
 
    [See configuration example](https://github.com/ministryofjustice/hmpps-probation-frontend-component-api/blob/f2f7c3c8db5f6ab20796b0027b118b8eaf962447/docker-compose.deps.yml#L9)
+
 4. Create the fake users and map their roles
 
-    In this folder you will have to create a few end points to simulate NDelius that HMPPS Auth needs.
+    In this folder you will have to create a few end points to simulate nDelius that HMPPS Auth needs.
 
-    A. Add the end point HMPPS Auth uses to discover every Delius groups and their nomis mappings. This must be set at this location: `./<local-wiremock-folder>`/mappings/delius-roles.json
+    A. Add the endpoint HMPPS Auth uses to discover every nDelius group and mapping. This must be set at this location: `./<local-wiremock-folder>`/mappings/delius-roles.json
 
     ```
         {
@@ -344,8 +349,7 @@ To implement this:
 
     The fake response should have as many Groups/Roles as your application need.
 
-
-    B. Add the end points use to verify the credentials for each fake users. This must be located at `./<local-wiremock-folder>`/mappings/users.json
+    B. Add the endpoints use to verify the credentials for each fake users. This must be located at `./<local-wiremock-folder>`/mappings/users.json
 
     ```
         {
@@ -371,8 +375,7 @@ To implement this:
 
     Feel free to replace the username (MY.USERNAME) and password with your own as required for your fixture.
 
-
-    C. Add the end point bringing the user's profile for that given username on a config at location like
+    C. Add the user's profile to the config e.g.
 
     ```
         {
@@ -405,8 +408,7 @@ To implement this:
 
     The username, `my.username` and groups/roles must be adapted per your need and multiple profiles can be set in the same file.
 
-
-    D. Simulate the health check end point that HMPPS Auth poke at startup
+    D. Simulate the health check endpoint that HMPPS Auth calls at startup e.g.
 
     ```
         {
@@ -424,7 +426,7 @@ To implement this:
         }
     ```
 
-    E. respond to the randomised health check requests
+    E. respond to the randomised health check requests e.g.
 
     ```
         {
@@ -448,25 +450,26 @@ To implement this:
 
 
 ## Using real HMPPS Auth
-If your service relies on other service that can't be stubbed out or need a record from a database, you may need to create a real user in the dev/test environment.
+If your service relies on others that can't be stubbed out or need a record from a database, you may need to create a real user in the dev/test environment.
 
 To do so we need to raise a Pull Request against the [test user file](https://github.com/ministryofjustice/hmpps-auth/blob/main/src/main/resources/db/dev/data/auth/V900_3__users.sql) either directly or on the [#hmpps-auth-audit-registers](https://moj.enterprise.slack.com/archives/C02S71KUBED) channel.
 
-Using this method is the most straight forward but the least flexible. You will not be able to point this setup against a local HMPPS Probation Frontend API instance but it will work against DEV/PREPROD providing that a valid HMPPS Auth client and secret are provided.
+Using this method is the most straightforward but the least flexible. You will not be able to point this setup at a local HMPPS Probation Frontend API instance. It will work against DEV/PREPROD if you provide a valid HMPPS Auth client and secret.
 
 [Learn more about how to obtain a Client ID](#how-to-obtain-client-id)
 
 ## Hybrid approach
-The hybrid approach will allow for services to use fake user along with real developer services so long that they do not share real user ID.
+The hybrid approach will allow services to use a fake user along with real developer services, so long that they do not share real user ID.
 Note: some real services when loading their dev profile returns fixtures based on fake user IDs.
 
-## <a id="how-to-obtain-client-id"></a>How to obtain a client ID
+<a id="how-to-obtain-client-id"></a>
+## How to obtain a client ID
 By default, services reuse the client ID provided by the [hmpps-template-typescript template](https://github.com/ministryofjustice/hmpps-template-typescript) (hmpps-typescript-template).
 This client ID works well by default, redirecting for http://localhost:3000 and http://localhost:3001/sign-in/callback but is shared with many services so it cannot be modified.
 
-If you required custom client ID for your application in Dev/Test environment, you have to modify the [registered client ID fixture file](https://github.com/ministryofjustice/hmpps-auth/blob/main/src/main/resources/db/dev/data/auth/V900_8__registered_clients.sql) if you have access to this project.
+If you required a custom client ID for your application in Dev/Test environment, you have to modify the [registered client ID fixture file](https://github.com/ministryofjustice/hmpps-auth/blob/main/src/main/resources/db/dev/data/auth/V900_8__registered_clients.sql) if you have access to this project.
 
-Else, you can raise a request onto the [#hmpps-identity-public channel](https://moj.enterprise.slack.com/archives/C08FLTMJR8F) by providing:
+Else, you can raise a request in the [#hmpps-identity-public channel](https://moj.enterprise.slack.com/archives/C08FLTMJR8F) Slack channel, providing:
 
 1) the client ID you wish to have
 2) the team/service you represent
